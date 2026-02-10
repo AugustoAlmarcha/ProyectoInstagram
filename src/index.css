@@ -1,0 +1,234 @@
+/* --- Estilos Base --- */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #6366f1;
+  --secondary: #a855f7;
+  --bg-start: #fdfcfb;
+  --bg-end: #e2d1c3;
+  --white-glass: rgba(255, 255, 255, 0.7);
+  --border-glass: rgba(255, 255, 255, 0.4);
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --card-shadow: rgba(0, 0, 0, 0.05);
+}
+
+/* --- MODO OSCURO --- */
+body.dark-mode {
+  --bg-start: #0f172a;
+  --bg-end: #020617;
+  --white-glass: rgba(30, 41, 59, 0.8);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --card-shadow: rgba(0, 0, 0, 0.4);
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: radial-gradient(circle at top right, var(--bg-start) 0%, var(--bg-end) 100%);
+  min-height: 100vh;
+  color: var(--text-main);
+  transition: background 0.4s ease, color 0.4s ease;
+  overflow-x: hidden; /* Evita scroll horizontal en toda la web */
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.header { 
+  text-align: center; 
+  margin-bottom: 50px; 
+  position: relative; 
+}
+
+/* --- Selector de Idioma y Modo Oscuro --- */
+.lang-switcher {
+  display: flex;
+  gap: 12px;
+  background: var(--white-glass);
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 10px 25px var(--card-shadow);
+  backdrop-filter: blur(8px);
+}
+
+.lang-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 4px;
+  filter: grayscale(1); 
+  opacity: 0.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lang-btn.active {
+  filter: grayscale(0); 
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* --- Títulos --- */
+.title { 
+  font-size: 3.5rem; 
+  font-weight: 800; 
+  margin: 0; 
+  letter-spacing: -2px; 
+  color: var(--text-main);
+}
+
+.gradient-text {
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: var(--white-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+/* --- Cards e Inputs --- */
+.grid-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.card {
+  background: var(--white-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  padding: 25px;
+  border-radius: 32px;
+  box-shadow: 0 8px 32px var(--card-shadow);
+  box-sizing: border-box;
+}
+
+/* FORZAR TEXTOS BLANCOS EN MODO OSCURO */
+body.dark-mode .card p, 
+body.dark-mode .card div,
+body.dark-mode .card h3,
+body.dark-mode .card label,
+body.dark-mode .card span {
+  color: #ffffff !important;
+}
+
+textarea {
+  width: 100%;
+  height: 160px;
+  padding: 15px;
+  border-radius: 16px;
+  border: 1px solid var(--border-glass);
+  background: rgba(255,255,255,0.05);
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+  transition: all 0.3s;
+  color: var(--text-main);
+}
+
+/* --- Resultados y Contenedores --- */
+.result-container {
+  background: var(--white-glass);
+  border-radius: 24px;
+  overflow: hidden; /* IMPORTANTE: Corta el scroll horizontal */
+  box-shadow: 0 10px 25px var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+}
+
+body.dark-mode .result-container {
+  background: #1e293b !important;
+}
+
+/* TARJETAS DE USUARIO (Arreglo de ancho y scroll) */
+.user-card {
+  background: rgba(255, 255, 255, 0.4);
+  margin-bottom: 8px;
+  border-radius: 12px;
+  padding: 12px;
+  border: 1px solid var(--border-glass);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%; /* Ocupa todo el ancho disponible */
+  box-sizing: border-box; /* El padding no estira la caja */
+}
+
+body.dark-mode .user-card {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Evitar que nombres largos estiren la tarjeta */
+.user-card div {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px; 
+}
+
+/* --- Botones --- */
+.btn-analyze {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #0f172a;
+  color: white;
+  padding: 18px 45px;
+  border: none;
+  border-radius: 20px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+body.dark-mode .btn-analyze {
+  background: var(--primary);
+}
+
+.btn-analyze:hover { 
+  transform: translateY(-2px); 
+  background: black;
+}
+
+/* Scrollbar Vertical (para que se vea pro) */
+.result-container div::-webkit-scrollbar {
+  width: 5px;
+}
+.result-container div::-webkit-scrollbar-track {
+  background: transparent;
+}
+.result-container div::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.1);
+  border-radius: 10px;
+}
+body.dark-mode .result-container div::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+}
+
+footer p {
+  color: var(--text-muted) !important;
+}
